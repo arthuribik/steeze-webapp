@@ -883,6 +883,7 @@ const AdminDashboard = () => {
                       <SidebarMenuButton
                         isActive={activeSection === item.id}
                         onClick={() => setActiveSection(item.id)}
+                        className="cursor-pointer"
                       >
                         <item.icon className="h-4 w-4" />
                         <span>{item.label}</span>
