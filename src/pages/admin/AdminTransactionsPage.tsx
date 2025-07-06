@@ -85,15 +85,15 @@ const AdminTransactionsPage = () => {
         </Card>
       </div>
 
-      <Tabs defaultValue="withdrawals" className="w-full">
+      <Tabs defaultValue="transactions" className="w-full">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="withdrawals" className="flex items-center gap-2">
-            <Wallet className="h-4 w-4" />
-            Withdrawals
-          </TabsTrigger>
           <TabsTrigger value="transactions" className="flex items-center gap-2">
             <Receipt className="h-4 w-4" />
             Transaction History
+          </TabsTrigger>
+          <TabsTrigger value="withdrawals" className="flex items-center gap-2">
+            <Wallet className="h-4 w-4" />
+            Withdrawals
           </TabsTrigger>
           <TabsTrigger value="reports" className="flex items-center gap-2">
             <Download className="h-4 w-4" />
