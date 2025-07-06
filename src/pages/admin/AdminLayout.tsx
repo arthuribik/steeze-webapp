@@ -25,7 +25,6 @@ import {
 
 const AdminLayout = () => {
   const location = useLocation();
-  console.log("AdminLayout rendering, current path:", location.pathname);
 
   const sidebarItems = [
     { id: "dashboard", label: "Dashboard", icon: BarChart3, path: "/admin/dashboard" },

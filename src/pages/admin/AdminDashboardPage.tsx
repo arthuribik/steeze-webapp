@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 
 const AdminDashboardPage = () => {
-  console.log("AdminDashboardPage rendering");
   const vendors = [
     { id: "V001", name: "Swift Gas Services", status: "active" },
     { id: "V002", name: "Quick Parcel Hub", status: "active" },
