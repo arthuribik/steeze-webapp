@@ -37,23 +37,23 @@ const AdminLayout = () => {
 
   return (
     <SidebarProvider defaultOpen={true}>
-      <div className="min-h-screen w-full bg-gradient-surface">
-        <Sidebar className="border-r border-border">
-          <SidebarHeader className="p-4">
+      <div className="min-h-screen w-full bg-gradient-surface flex">
+        <Sidebar className="border-r border-border bg-slate-900 text-slate-100">
+          <SidebarHeader className="p-4 border-b border-slate-700">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
                 <Settings className="h-5 w-5 text-primary-foreground" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-foreground">Admin Panel</h2>
-                <p className="text-xs text-muted-foreground">Platform Management</p>
+                <h2 className="text-lg font-bold text-slate-100">Admin Panel</h2>
+                <p className="text-xs text-slate-400">Platform Management</p>
               </div>
             </div>
           </SidebarHeader>
           
-          <SidebarContent>
+          <SidebarContent className="bg-slate-900">
             <SidebarGroup>
-              <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+              <SidebarGroupLabel className="text-slate-300">Navigation</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {sidebarItems.map((item) => (
@@ -61,6 +61,7 @@ const AdminLayout = () => {
                       <SidebarMenuButton
                         asChild
                         isActive={location.pathname === item.path}
+                        className="hover:bg-slate-800 data-[active=true]:bg-primary data-[active=true]:text-primary-foreground text-slate-200"
                       >
                         <Link to={item.path} className="cursor-pointer">
                           <item.icon className="h-4 w-4" />
@@ -75,11 +76,11 @@ const AdminLayout = () => {
           </SidebarContent>
         </Sidebar>
 
-        <SidebarInset>
+        <div className="flex-1 flex flex-col">
           {/* Header */}
           <header className="bg-card border-b border-border shadow-card sticky top-0 z-10">
             <div className="flex h-16 items-center gap-4 px-6">
-              <SidebarTrigger />
+              <SidebarTrigger className="text-foreground" />
               <div className="flex-1" />
               <div className="flex items-center gap-4">
                 <Button variant="outline" size="sm">
@@ -95,10 +96,10 @@ const AdminLayout = () => {
           </header>
 
           {/* Main Content */}
-          <main className="flex-1 p-6">
+          <main className="flex-1 p-6 overflow-auto">
             <Outlet />
           </main>
-        </SidebarInset>
+        </div>
       </div>
     </SidebarProvider>
   );
