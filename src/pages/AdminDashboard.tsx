@@ -337,12 +337,127 @@ const AdminDashboard = () => {
 
   const renderUserManagement = () => (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-foreground">User Management</h2>
-      <Card className="shadow-card">
-        <CardContent className="p-6">
-          <p className="text-muted-foreground">User management features will be implemented here.</p>
-        </CardContent>
-      </Card>
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-foreground">User Management</h2>
+        <div className="flex gap-3">
+          <Select defaultValue="all">
+            <SelectTrigger className="w-40">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Users</SelectItem>
+              <SelectItem value="active">Active Users</SelectItem>
+              <SelectItem value="banned">Banned Users</SelectItem>
+              <SelectItem value="suspended">Suspended</SelectItem>
+            </SelectContent>
+          </Select>
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input placeholder="Search users..." className="pl-10 w-64" />
+          </div>
+        </div>
+      </div>
+
+      {/* User Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Total Users</p>
+                <p className="text-2xl font-bold text-foreground">2,847</p>
+              </div>
+              <Users className="h-8 w-8 text-primary" />
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Active Users</p>
+                <p className="text-2xl font-bold text-success">2,654</p>
+              </div>
+              <CheckCircle className="h-8 w-8 text-success" />
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Suspended</p>
+                <p className="text-2xl font-bold text-warning">147</p>
+              </div>
+              <AlertCircle className="h-8 w-8 text-warning" />
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Banned</p>
+                <p className="text-2xl font-bold text-destructive">46</p>
+              </div>
+              <AlertCircle className="h-8 w-8 text-destructive" />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Users List */}
+      <div className="grid gap-4">
+        {[
+          { id: "U001", name: "John Customer", email: "john@email.com", phone: "+234 8012 345 678", status: "active", orders: 45, joined: "2 months ago" },
+          { id: "U002", name: "Mary Client", email: "mary@email.com", phone: "+234 8098 765 432", status: "active", orders: 23, joined: "1 month ago" },
+          { id: "U003", name: "James User", email: "james@email.com", phone: "+234 8076 543 210", status: "suspended", orders: 12, joined: "3 weeks ago" },
+        ].map((user) => (
+          <Card key={user.id} className="shadow-card">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <Avatar className="h-12 w-12">
+                    <AvatarImage src="" />
+                    <AvatarFallback className="bg-primary text-primary-foreground">
+                      {user.name.substring(0, 2).toUpperCase()}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <h4 className="font-medium text-foreground">{user.name}</h4>
+                    <p className="text-sm text-muted-foreground">{user.email}</p>
+                    <p className="text-xs text-muted-foreground">{user.phone}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-6">
+                  <div className="text-center">
+                    <p className="text-sm font-medium text-foreground">{user.orders}</p>
+                    <p className="text-xs text-muted-foreground">Orders</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-sm font-medium text-foreground">{user.joined}</p>
+                    <p className="text-xs text-muted-foreground">Joined</p>
+                  </div>
+                  <Badge variant={getStatusColor(user.status)}>
+                    {user.status}
+                  </Badge>
+                  <div className="flex gap-2">
+                    <Button variant="ghost" size="sm">
+                      <Eye className="h-4 w-4" />
+                    </Button>
+                    <Button variant="ghost" size="sm">
+                      <Edit className="h-4 w-4" />
+                    </Button>
+                    <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">
+                      <AlertCircle className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 
@@ -402,10 +517,155 @@ const AdminDashboard = () => {
 
   const renderTransactions = () => (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-foreground">Transactions</h2>
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-foreground">Transactions & Payments</h2>
+        <div className="flex gap-3">
+          <Select defaultValue="all">
+            <SelectTrigger className="w-40">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Transactions</SelectItem>
+              <SelectItem value="completed">Completed</SelectItem>
+              <SelectItem value="pending">Pending</SelectItem>
+              <SelectItem value="failed">Failed</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button className="bg-gradient-primary hover:opacity-90">
+            Export Report
+          </Button>
+        </div>
+      </div>
+
+      {/* Transaction Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Total Revenue</p>
+                <p className="text-2xl font-bold text-foreground">₦12.8M</p>
+                <p className="text-xs text-success">+15% this month</p>
+              </div>
+              <TrendingUp className="h-8 w-8 text-success" />
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Pending Withdrawals</p>
+                <p className="text-2xl font-bold text-warning">₦250K</p>
+                <p className="text-xs text-muted-foreground">23 requests</p>
+              </div>
+              <Clock className="h-8 w-8 text-warning" />
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Commission Earned</p>
+                <p className="text-2xl font-bold text-primary">₦1.28M</p>
+                <p className="text-xs text-success">10% platform fee</p>
+              </div>
+              <CreditCard className="h-8 w-8 text-primary" />
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Failed Transactions</p>
+                <p className="text-2xl font-bold text-destructive">47</p>
+                <p className="text-xs text-muted-foreground">2.1% failure rate</p>
+              </div>
+              <AlertCircle className="h-8 w-8 text-destructive" />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Withdrawal Requests */}
       <Card className="shadow-card">
-        <CardContent className="p-6">
-          <p className="text-muted-foreground">Transaction management features will be implemented here.</p>
+        <CardHeader>
+          <CardTitle>Pending Withdrawal Requests</CardTitle>
+          <CardDescription>Review and approve vendor/rider withdrawal requests</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {[
+              { id: "W001", requester: "Swift Gas Services", type: "Vendor", amount: 45000, date: "2 hours ago", account: "0123456789 - GTBank" },
+              { id: "W002", requester: "David Rider", type: "Rider", amount: 15000, date: "5 hours ago", account: "9876543210 - Access Bank" },
+              { id: "W003", requester: "Quick Parcel Hub", type: "Vendor", amount: 78000, date: "1 day ago", account: "5555666677 - First Bank" },
+            ].map((withdrawal) => (
+              <div key={withdrawal.id} className="flex items-center justify-between p-4 border border-border rounded-lg">
+                <div className="flex items-center gap-4">
+                  <Avatar className="h-10 w-10">
+                    <AvatarFallback className="bg-primary text-primary-foreground">
+                      {withdrawal.requester.substring(0, 2).toUpperCase()}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <h4 className="font-medium text-foreground">{withdrawal.requester}</h4>
+                    <p className="text-sm text-muted-foreground">{withdrawal.type} • {withdrawal.account}</p>
+                    <p className="text-xs text-muted-foreground">{withdrawal.date}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="text-right">
+                    <p className="font-medium text-foreground">₦{withdrawal.amount.toLocaleString()}</p>
+                    <Badge variant="warning">Pending</Badge>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button size="sm" className="bg-success hover:bg-success/90 text-success-foreground">
+                      Approve
+                    </Button>
+                    <Button size="sm" variant="outline" className="text-destructive border-destructive hover:bg-destructive hover:text-destructive-foreground">
+                      Reject
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Recent Transactions */}
+      <Card className="shadow-card">
+        <CardHeader>
+          <CardTitle>Recent Transactions</CardTitle>
+          <CardDescription>Monitor all platform transactions</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {[
+              { id: "T001", customer: "John Customer", vendor: "Swift Gas Services", amount: 17000, commission: 1700, status: "completed", time: "2 mins ago" },
+              { id: "T002", customer: "Mary Client", vendor: "Quick Parcel Hub", amount: 2500, commission: 250, status: "completed", time: "15 mins ago" },
+              { id: "T003", customer: "James User", vendor: "Express Gas Co.", amount: 8500, commission: 850, status: "pending", time: "1 hour ago" },
+            ].map((transaction) => (
+              <div key={transaction.id} className="flex items-center justify-between p-4 border border-border rounded-lg">
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Badge variant={getStatusColor(transaction.status)}>
+                      {transaction.status}
+                    </Badge>
+                    <span className="text-sm text-muted-foreground">{transaction.time}</span>
+                  </div>
+                  <p className="font-medium text-foreground">{transaction.customer} → {transaction.vendor}</p>
+                  <p className="text-sm text-muted-foreground">Transaction ID: {transaction.id}</p>
+                </div>
+                <div className="text-right">
+                  <p className="font-medium text-foreground">₦{transaction.amount.toLocaleString()}</p>
+                  <p className="text-sm text-success">Commission: ₦{transaction.commission.toLocaleString()}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </CardContent>
       </Card>
     </div>
@@ -413,10 +673,185 @@ const AdminDashboard = () => {
 
   const renderSettings = () => (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-foreground">Settings</h2>
+      <h2 className="text-2xl font-bold text-foreground">Platform Settings</h2>
+      
+      {/* Vendor Management */}
       <Card className="shadow-card">
-        <CardContent className="p-6">
-          <p className="text-muted-foreground">Settings panel will be implemented here.</p>
+        <CardHeader>
+          <CardTitle>Vendor Management</CardTitle>
+          <CardDescription>Approve/reject vendor registrations and monitor performance</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h4 className="font-medium text-foreground">Pending Vendor Applications</h4>
+              <p className="text-sm text-muted-foreground">3 applications awaiting review</p>
+            </div>
+            <Button variant="outline">Review Applications</Button>
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <h4 className="font-medium text-foreground">Vendor Performance Monitoring</h4>
+              <p className="text-sm text-muted-foreground">Track vendor metrics and ratings</p>
+            </div>
+            <Button variant="outline">View Performance</Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Promotions & Offers */}
+      <Card className="shadow-card">
+        <CardHeader>
+          <CardTitle>Promotions & Offers</CardTitle>
+          <CardDescription>Manage platform-wide discounts and referral programs</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h4 className="font-medium text-foreground">Platform Discounts</h4>
+              <p className="text-sm text-muted-foreground">Create and manage discount campaigns</p>
+            </div>
+            <Button className="bg-gradient-primary hover:opacity-90">Create Discount</Button>
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <h4 className="font-medium text-foreground">Referral Program</h4>
+              <p className="text-sm text-muted-foreground">Configure referral rewards and bonuses</p>
+            </div>
+            <Button variant="outline">Configure</Button>
+          </div>
+          
+          {/* Active Promotions */}
+          <div className="space-y-3 pt-4 border-t border-border">
+            <h5 className="font-medium text-foreground">Active Promotions</h5>
+            {[
+              { name: "New User Discount", type: "20% off first order", status: "active", expires: "7 days" },
+              { name: "Gas Delivery Special", type: "₦500 off gas orders", status: "active", expires: "3 days" },
+            ].map((promo, index) => (
+              <div key={index} className="flex items-center justify-between p-3 bg-muted/20 rounded-lg">
+                <div>
+                  <p className="font-medium text-foreground">{promo.name}</p>
+                  <p className="text-sm text-muted-foreground">{promo.type}</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Badge variant="success">{promo.status}</Badge>
+                  <span className="text-sm text-muted-foreground">Expires in {promo.expires}</span>
+                  <Button variant="ghost" size="sm">
+                    <Edit className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Content Management */}
+      <Card className="shadow-card">
+        <CardHeader>
+          <CardTitle>Content Management</CardTitle>
+          <CardDescription>Edit Terms, FAQs, and Support articles</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="p-4 border border-border rounded-lg">
+              <h4 className="font-medium text-foreground mb-2">Terms & Conditions</h4>
+              <p className="text-sm text-muted-foreground mb-3">Last updated: 2 weeks ago</p>
+              <Button variant="outline" size="sm" className="w-full">Edit Terms</Button>
+            </div>
+            <div className="p-4 border border-border rounded-lg">
+              <h4 className="font-medium text-foreground mb-2">Privacy Policy</h4>
+              <p className="text-sm text-muted-foreground mb-3">Last updated: 1 month ago</p>
+              <Button variant="outline" size="sm" className="w-full">Edit Policy</Button>
+            </div>
+            <div className="p-4 border border-border rounded-lg">
+              <h4 className="font-medium text-foreground mb-2">FAQ Section</h4>
+              <p className="text-sm text-muted-foreground mb-3">45 articles published</p>
+              <Button variant="outline" size="sm" className="w-full">Manage FAQs</Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Notifications */}
+      <Card className="shadow-card">
+        <CardHeader>
+          <CardTitle>Push Notifications Manager</CardTitle>
+          <CardDescription>Send platform-wide notifications to users, vendors, and riders</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h4 className="font-medium text-foreground">Send Notification</h4>
+              <p className="text-sm text-muted-foreground">Broadcast messages to all users or specific groups</p>
+            </div>
+            <Button className="bg-gradient-primary hover:opacity-90">Create Notification</Button>
+          </div>
+          
+          {/* Recent Notifications */}
+          <div className="space-y-3 pt-4 border-t border-border">
+            <h5 className="font-medium text-foreground">Recent Notifications</h5>
+            {[
+              { title: "System Maintenance", message: "Platform will be down for 30 minutes", sent: "2 hours ago", recipients: "All Users" },
+              { title: "New Feature Launch", message: "Introducing real-time order tracking", sent: "1 day ago", recipients: "All Users" },
+              { title: "Vendor Alert", message: "Update your payout information", sent: "3 days ago", recipients: "Vendors" },
+            ].map((notification, index) => (
+              <div key={index} className="p-3 bg-muted/20 rounded-lg">
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <p className="font-medium text-foreground">{notification.title}</p>
+                    <p className="text-sm text-muted-foreground">{notification.message}</p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Sent to {notification.recipients} • {notification.sent}
+                    </p>
+                  </div>
+                  <Button variant="ghost" size="sm">
+                    <Eye className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Platform Configuration */}
+      <Card className="shadow-card">
+        <CardHeader>
+          <CardTitle>Platform Configuration</CardTitle>
+          <CardDescription>General platform settings and configurations</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <h4 className="font-medium text-foreground mb-3">Commission Settings</h4>
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Gas Delivery Commission</span>
+                  <span className="font-medium text-foreground">10%</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Parcel Delivery Commission</span>
+                  <span className="font-medium text-foreground">8%</span>
+                </div>
+                <Button variant="outline" size="sm" className="w-full mt-2">Update Rates</Button>
+              </div>
+            </div>
+            <div>
+              <h4 className="font-medium text-foreground mb-3">Delivery Settings</h4>
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Max Delivery Distance</span>
+                  <span className="font-medium text-foreground">25 km</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Average Delivery Time</span>
+                  <span className="font-medium text-foreground">45 mins</span>
+                </div>
+                <Button variant="outline" size="sm" className="w-full mt-2">Update Settings</Button>
+              </div>
+            </div>
+          </div>
         </CardContent>
       </Card>
     </div>
