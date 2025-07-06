@@ -21,7 +21,8 @@ import {
   Settings,
   BarChart3,
   CreditCard,
-  LogOut
+  LogOut,
+  Bell
 } from "lucide-react";
 
 const AdminLayout = () => {
@@ -93,11 +94,16 @@ const AdminLayout = () => {
             <div className="flex h-16 items-center gap-4 px-6">
               <SidebarTrigger className="text-foreground" />
               <div className="flex-1" />
-              <div className="flex items-center gap-4">
-                <Button variant="outline" size="sm">
-                  <Settings className="h-4 w-4 mr-2" />
-                  Settings
-                </Button>
+               <div className="flex items-center gap-4">
+                <Link to="/admin/messages" className="relative">
+                  <Button variant="outline" size="sm" className="relative">
+                    <Bell className="h-4 w-4" />
+                    {/* Pulsating badge */}
+                    <span className="absolute -top-1 -right-1 h-3 w-3 bg-red-500 rounded-full animate-pulse">
+                      <span className="absolute inset-0 rounded-full bg-red-500 animate-ping"></span>
+                    </span>
+                  </Button>
+                </Link>
                 <Avatar>
                   <AvatarImage src="" />
                   <AvatarFallback className="bg-primary text-primary-foreground">AD</AvatarFallback>
