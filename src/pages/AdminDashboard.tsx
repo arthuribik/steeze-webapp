@@ -162,7 +162,7 @@ const AdminDashboard = () => {
   };
 
   const sidebarItems = [
-    { id: "dashboard", label: "Dashboard / Analytics", icon: BarChart3 },
+    { id: "dashboard", label: "Dashboard", icon: BarChart3 },
     { id: "users", label: "User mgt", icon: Users },
     { id: "riders", label: "Riders", icon: Truck },
     { id: "transactions", label: "Transactions", icon: CreditCard },
