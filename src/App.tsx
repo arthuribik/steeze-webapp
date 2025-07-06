@@ -13,6 +13,9 @@ import AdminAgentsPage from "./pages/admin/AdminAgentsPage";
 import AdminTransactionsPage from "./pages/admin/AdminTransactionsPage";
 import AdminSettingsPage from "./pages/admin/AdminSettingsPage";
 import AdminMessagesPage from "./pages/admin/AdminMessagesPage";
+import AgentLogin from "./pages/auth/AgentLogin";
+import AgentSignup from "./pages/auth/AgentSignup";
+import AdminLogin from "./pages/auth/AdminLogin";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +29,12 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/vendor" element={<VendorDashboard />} />
+          
+          {/* Authentication Routes */}
+          <Route path="/auth/agent/login" element={<AgentLogin />} />
+          <Route path="/auth/agent/signup" element={<AgentSignup />} />
+          <Route path="/auth/admin/login" element={<AdminLogin />} />
+          
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<AdminDashboardPage />} />
