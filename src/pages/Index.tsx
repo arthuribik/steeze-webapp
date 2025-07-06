@@ -56,11 +56,6 @@ const Index = () => {
             <div className="flex justify-center mb-8">
               <div className="flex items-center gap-4 bg-card/10 backdrop-blur-sm rounded-2xl px-8 py-4 border border-primary-foreground/20">
                 <img 
-                  src="/lovable-uploads/d5c38d40-f02e-4369-bf9b-924659731e92.png" 
-                  alt="Steez Icon" 
-                  className="h-16 w-16"
-                />
-                <img 
                   src="/lovable-uploads/d30af5df-127e-4ffa-ab39-31b72d0a8e81.png" 
                   alt="Steez Logo" 
                   className="h-12"
