@@ -1,9 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Edit,
-  Eye
+  Eye,
+  Users,
+  Tag,
+  FileText,
+  Bell,
+  Settings
 } from "lucide-react";
 
 const AdminSettingsPage = () => {
@@ -11,7 +17,32 @@ const AdminSettingsPage = () => {
     <div className="space-y-6">
       <h2 className="text-2xl font-bold text-foreground">Platform Settings</h2>
       
-      {/* Vendor Management */}
+      <Tabs defaultValue="vendors" className="w-full">
+        <TabsList className="grid w-full grid-cols-5">
+          <TabsTrigger value="vendors" className="flex items-center gap-2">
+            <Users className="h-4 w-4" />
+            Vendors
+          </TabsTrigger>
+          <TabsTrigger value="promotions" className="flex items-center gap-2">
+            <Tag className="h-4 w-4" />
+            Promotions
+          </TabsTrigger>
+          <TabsTrigger value="content" className="flex items-center gap-2">
+            <FileText className="h-4 w-4" />
+            Content
+          </TabsTrigger>
+          <TabsTrigger value="notifications" className="flex items-center gap-2">
+            <Bell className="h-4 w-4" />
+            Notifications
+          </TabsTrigger>
+          <TabsTrigger value="platform" className="flex items-center gap-2">
+            <Settings className="h-4 w-4" />
+            Platform
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="vendors" className="space-y-6 mt-6">
+          {/* Vendor Management */}
       <Card className="shadow-card">
         <CardHeader>
           <CardTitle>Vendor Management</CardTitle>
@@ -35,7 +66,10 @@ const AdminSettingsPage = () => {
         </CardContent>
       </Card>
 
-      {/* Promotions & Offers */}
+        </TabsContent>
+
+        <TabsContent value="promotions" className="space-y-6 mt-6">
+          {/* Promotions & Offers */}
       <Card className="shadow-card">
         <CardHeader>
           <CardTitle>Promotions & Offers</CardTitle>
@@ -82,7 +116,10 @@ const AdminSettingsPage = () => {
         </CardContent>
       </Card>
 
-      {/* Content Management */}
+        </TabsContent>
+
+        <TabsContent value="content" className="space-y-6 mt-6">
+          {/* Content Management */}
       <Card className="shadow-card">
         <CardHeader>
           <CardTitle>Content Management</CardTitle>
@@ -109,7 +146,10 @@ const AdminSettingsPage = () => {
         </CardContent>
       </Card>
 
-      {/* Notifications */}
+        </TabsContent>
+
+        <TabsContent value="notifications" className="space-y-6 mt-6">
+          {/* Notifications */}
       <Card className="shadow-card">
         <CardHeader>
           <CardTitle>Push Notifications Manager</CardTitle>
@@ -151,7 +191,10 @@ const AdminSettingsPage = () => {
         </CardContent>
       </Card>
 
-      {/* Platform Configuration */}
+        </TabsContent>
+
+        <TabsContent value="platform" className="space-y-6 mt-6">
+          {/* Platform Configuration */}
       <Card className="shadow-card">
         <CardHeader>
           <CardTitle>Platform Configuration</CardTitle>
@@ -190,6 +233,8 @@ const AdminSettingsPage = () => {
           </div>
         </CardContent>
       </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 };
