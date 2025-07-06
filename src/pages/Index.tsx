@@ -315,9 +315,38 @@ const Index = () => {
       <div className="bg-muted/30 relative overflow-hidden">
         {/* Background Vector Graphics */}
         <svg className="absolute inset-0 w-full h-full opacity-30" viewBox="0 0 1200 600" fill="none">
-          <circle cx="100" cy="100" r="50" fill="hsl(var(--primary) / 0.1)" />
-          <circle cx="1100" cy="500" r="80" fill="hsl(var(--accent) / 0.1)" />
-          <path d="M0,300 Q600,100 1200,300 V600 H0 Z" fill="hsl(var(--success) / 0.05)" />
+          <defs>
+            <linearGradient id="featuresGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="hsl(var(--primary-glow))" stopOpacity="0.05" />
+            </linearGradient>
+            <linearGradient id="featuresGradient2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="hsl(var(--accent))" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="hsl(var(--success))" stopOpacity="0.08" />
+            </linearGradient>
+            <linearGradient id="featuresGradient3" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stopColor="hsl(var(--warning))" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="hsl(var(--accent))" stopOpacity="0.06" />
+            </linearGradient>
+          </defs>
+          
+          {/* Geometric Shapes */}
+          <circle cx="150" cy="120" r="60" fill="url(#featuresGradient1)" />
+          <circle cx="1050" cy="480" r="90" fill="url(#featuresGradient2)" />
+          <circle cx="600" cy="80" r="40" fill="url(#featuresGradient3)" />
+          
+          {/* Abstract Polygons */}
+          <polygon points="300,50 350,100 320,150 270,130" fill="url(#featuresGradient1)" />
+          <polygon points="900,350 950,380 930,430 880,400" fill="url(#featuresGradient2)" />
+          <polygon points="200,400 250,420 230,470 180,450" fill="url(#featuresGradient3)" />
+          
+          {/* Curved Paths */}
+          <path d="M0,250 Q200,150 400,250 T800,250 Q1000,200 1200,250 V600 H0 Z" fill="url(#featuresGradient1)" />
+          <path d="M0,450 Q300,350 600,450 T1200,450 V600 H0 Z" fill="url(#featuresGradient2)" />
+          
+          {/* Connecting Lines */}
+          <path d="M150,180 Q400,200 600,120 T1050,390" stroke="hsl(var(--primary))" strokeWidth="2" strokeOpacity="0.1" fill="none" />
+          <path d="M300,100 Q600,50 900,380" stroke="hsl(var(--accent))" strokeWidth="1.5" strokeOpacity="0.08" fill="none" />
         </svg>
 
         <div className="relative container mx-auto px-6 py-20">
@@ -330,7 +359,7 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="shadow-card hover:shadow-elegant transition-all duration-300 group">
               <CardHeader className="text-center">
                 <div className="w-16 h-16 bg-gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -372,6 +401,21 @@ const Index = () => {
                 <p className="text-muted-foreground text-center">
                   Supporting local businesses and creating employment opportunities 
                   while delivering exceptional service to Nigerian communities.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card hover:shadow-elegant transition-all duration-300 group">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 bg-gradient-to-br from-warning to-warning/70 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  <Clock className="h-8 w-8 text-warning-foreground" />
+                </div>
+                <CardTitle className="text-xl mb-2">24/7 Available</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground text-center">
+                  Round-the-clock service availability with emergency delivery 
+                  options for urgent gas and parcel requirements.
                 </p>
               </CardContent>
             </Card>
