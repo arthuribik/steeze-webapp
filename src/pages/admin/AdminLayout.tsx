@@ -2,6 +2,13 @@ import { Outlet, useLocation, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
+import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
@@ -22,7 +29,8 @@ import {
   BarChart3,
   CreditCard,
   LogOut,
-  Bell
+  Bell,
+  User
 } from "lucide-react";
 
 const AdminLayout = () => {
@@ -104,10 +112,35 @@ const AdminLayout = () => {
                     </span>
                   </Button>
                 </Link>
-                <Avatar>
-                  <AvatarImage src="" />
-                  <AvatarFallback className="bg-primary text-primary-foreground">AD</AvatarFallback>
-                </Avatar>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="flex items-center gap-3 p-2 hover:bg-accent/50">
+                      <Avatar>
+                        <AvatarImage src="" />
+                        <AvatarFallback className="bg-primary text-primary-foreground">AD</AvatarFallback>
+                      </Avatar>
+                      <div className="text-left">
+                        <p className="text-sm font-medium">Admin User</p>
+                        <p className="text-xs text-muted-foreground">System Administrator</p>
+                      </div>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-56 bg-background border shadow-lg z-50" align="end">
+                    <DropdownMenuItem className="cursor-pointer">
+                      <User className="mr-2 h-4 w-4" />
+                      Profile
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer">
+                      <Settings className="mr-2 h-4 w-4" />
+                      Settings
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem className="cursor-pointer text-red-600">
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Logout
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
           </header>
