@@ -20,6 +20,7 @@ import BusinessAnalyticsPage from "./pages/business/BusinessAnalyticsPage";
 import BusinessSettingsPage from "./pages/business/BusinessSettingsPage";
 import AgentLogin from "./pages/auth/AgentLogin";
 import AgentSignup from "./pages/auth/AgentSignup";
+import AgentForgotPassword from "./pages/auth/AgentForgotPassword";
 import AdminLogin from "./pages/auth/AdminLogin";
 import BusinessLogin from "./pages/auth/BusinessLogin";
 import NotFound from "./pages/NotFound";
@@ -38,6 +39,7 @@ const App = () => (
           {/* Authentication Routes */}
           <Route path="/auth/agent/login" element={<AgentLogin />} />
           <Route path="/auth/agent/signup" element={<AgentSignup />} />
+          <Route path="/auth/agent/forgot-password" element={<AgentForgotPassword />} />
           <Route path="/auth/admin/login" element={<AdminLogin />} />
           <Route path="/auth/business/login" element={<BusinessLogin />} />
           
