@@ -23,17 +23,16 @@ const Index = () => {
                 className="h-8"
               />
             </div>
-            <div className="flex gap-3">
-              <Link to="/business">
-                <Button variant="outline" size="sm">
-                  Business Login
-                </Button>
-              </Link>
-              <Link to="/admin">
-                <Button size="sm" className="bg-gradient-primary hover:opacity-90">
-                  Admin Access
-                </Button>
-              </Link>
+            <div className="flex gap-6 items-center">
+              <button className="text-foreground hover:text-primary transition-colors">
+                Why Steez?
+              </button>
+              <button className="text-foreground hover:text-primary transition-colors">
+                Contacts
+              </button>
+              <Button size="sm" className="bg-gradient-primary hover:opacity-90">
+                Get Started
+              </Button>
             </div>
           </div>
         </div>
