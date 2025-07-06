@@ -13,11 +13,6 @@ const Index = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img 
-                src="/lovable-uploads/d5c38d40-f02e-4369-bf9b-924659731e92.png" 
-                alt="Steez Icon" 
-                className="h-10 w-10"
-              />
-              <img 
                 src="/lovable-uploads/d30af5df-127e-4ffa-ab39-31b72d0a8e81.png" 
                 alt="Steez Logo" 
                 className="h-8"
