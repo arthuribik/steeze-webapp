@@ -34,12 +34,59 @@ const AdminTransactionsPage = () => {
         </Button>
       </div>
 
-      <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="overview" className="flex items-center gap-2">
-            <BarChart3 className="h-4 w-4" />
-            Overview
-          </TabsTrigger>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Total Revenue</p>
+                <p className="text-2xl font-bold text-foreground">₦12.8M</p>
+                <p className="text-xs text-success">+15% this month</p>
+              </div>
+              <TrendingUp className="h-8 w-8 text-success" />
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Pending Withdrawals</p>
+                <p className="text-2xl font-bold text-warning">₦250K</p>
+                <p className="text-xs text-muted-foreground">23 requests</p>
+              </div>
+              <Clock className="h-8 w-8 text-warning" />
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Commission Earned</p>
+                <p className="text-2xl font-bold text-primary">₦1.28M</p>
+                <p className="text-xs text-success">10% platform fee</p>
+              </div>
+              <CreditCard className="h-8 w-8 text-primary" />
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="shadow-card">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Failed Transactions</p>
+                <p className="text-2xl font-bold text-destructive">47</p>
+                <p className="text-xs text-muted-foreground">2.1% failure rate</p>
+              </div>
+              <AlertCircle className="h-8 w-8 text-destructive" />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Tabs defaultValue="withdrawals" className="w-full">
+        <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="withdrawals" className="flex items-center gap-2">
             <Wallet className="h-4 w-4" />
             Withdrawals
@@ -53,59 +100,6 @@ const AdminTransactionsPage = () => {
             Reports
           </TabsTrigger>
         </TabsList>
-
-        <TabsContent value="overview" className="space-y-6 mt-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <Card className="shadow-card">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Total Revenue</p>
-                    <p className="text-2xl font-bold text-foreground">₦12.8M</p>
-                    <p className="text-xs text-success">+15% this month</p>
-                  </div>
-                  <TrendingUp className="h-8 w-8 text-success" />
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="shadow-card">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Pending Withdrawals</p>
-                    <p className="text-2xl font-bold text-warning">₦250K</p>
-                    <p className="text-xs text-muted-foreground">23 requests</p>
-                  </div>
-                  <Clock className="h-8 w-8 text-warning" />
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="shadow-card">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Commission Earned</p>
-                    <p className="text-2xl font-bold text-primary">₦1.28M</p>
-                    <p className="text-xs text-success">10% platform fee</p>
-                  </div>
-                  <CreditCard className="h-8 w-8 text-primary" />
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="shadow-card">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Failed Transactions</p>
-                    <p className="text-2xl font-bold text-destructive">47</p>
-                    <p className="text-xs text-muted-foreground">2.1% failure rate</p>
-                  </div>
-                  <AlertCircle className="h-8 w-8 text-destructive" />
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
 
         <TabsContent value="withdrawals" className="space-y-6 mt-6">
           <div className="flex items-center justify-between">
