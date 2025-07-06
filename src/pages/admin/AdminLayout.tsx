@@ -20,7 +20,8 @@ import {
   Truck, 
   Settings,
   BarChart3,
-  CreditCard
+  CreditCard,
+  LogOut
 } from "lucide-react";
 
 const AdminLayout = () => {
@@ -50,7 +51,7 @@ const AdminLayout = () => {
             </div>
           </SidebarHeader>
           
-          <SidebarContent className="bg-slate-900">
+          <SidebarContent className="bg-slate-900 flex flex-col">
             <SidebarGroup>
               <SidebarGroupLabel className="text-slate-300">Navigation</SidebarGroupLabel>
               <SidebarGroupContent>
@@ -72,6 +73,17 @@ const AdminLayout = () => {
                 </SidebarMenu>
               </SidebarGroupContent>
             </SidebarGroup>
+            
+            {/* Logout Button at Bottom */}
+            <div className="mt-auto p-4 border-t border-slate-700">
+              <Button 
+                variant="ghost" 
+                className="w-full justify-start text-slate-200 hover:bg-slate-800 hover:text-slate-100"
+              >
+                <LogOut className="h-4 w-4 mr-2" />
+                Logout
+              </Button>
+            </div>
           </SidebarContent>
         </Sidebar>
 
