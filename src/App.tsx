@@ -9,6 +9,7 @@ import AdminLayout from "./pages/admin/AdminLayout";
 import AdminDashboardPage from "./pages/admin/AdminDashboardPage";
 import AdminUsersPage from "./pages/admin/AdminUsersPage";
 import AdminRidersPage from "./pages/admin/AdminRidersPage";
+import AdminAgentsPage from "./pages/admin/AdminAgentsPage";
 import AdminTransactionsPage from "./pages/admin/AdminTransactionsPage";
 import AdminSettingsPage from "./pages/admin/AdminSettingsPage";
 import AdminMessagesPage from "./pages/admin/AdminMessagesPage";
@@ -30,6 +31,7 @@ const App = () => (
             <Route path="dashboard" element={<AdminDashboardPage />} />
             <Route path="users" element={<AdminUsersPage />} />
             <Route path="riders" element={<AdminRidersPage />} />
+            <Route path="agents" element={<AdminAgentsPage />} />
             <Route path="transactions" element={<AdminTransactionsPage />} />
             <Route path="messages" element={<AdminMessagesPage />} />
             <Route path="settings" element={<AdminSettingsPage />} />

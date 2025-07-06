@@ -40,6 +40,7 @@ const AdminLayout = () => {
     { id: "dashboard", label: "Dashboard", icon: BarChart3, path: "/admin/dashboard" },
     { id: "users", label: "User mgt", icon: Users, path: "/admin/users" },
     { id: "riders", label: "Riders", icon: Truck, path: "/admin/riders" },
+    { id: "agents", label: "Agents", icon: User, path: "/admin/agents" },
     { id: "transactions", label: "Transactions", icon: CreditCard, path: "/admin/transactions" },
     { id: "settings", label: "Settings", icon: Settings, path: "/admin/settings" },
   ];
