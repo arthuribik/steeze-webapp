@@ -38,7 +38,7 @@ const AdminLayout = () => {
     <SidebarProvider defaultOpen={true}>
       <div className="min-h-screen w-full bg-gradient-surface flex">
         <Sidebar className="border-r border-border bg-slate-900 text-slate-100">
-          <SidebarHeader className="p-4 border-b border-slate-700">
+          <SidebarHeader className="p-4 border-b border-slate-700 bg-slate-900">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
                 <Settings className="h-5 w-5 text-primary-foreground" />
