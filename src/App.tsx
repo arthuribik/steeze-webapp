@@ -11,6 +11,7 @@ import AdminUsersPage from "./pages/admin/AdminUsersPage";
 import AdminRidersPage from "./pages/admin/AdminRidersPage";
 import AdminTransactionsPage from "./pages/admin/AdminTransactionsPage";
 import AdminSettingsPage from "./pages/admin/AdminSettingsPage";
+import AdminMessagesPage from "./pages/admin/AdminMessagesPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
             <Route path="users" element={<AdminUsersPage />} />
             <Route path="riders" element={<AdminRidersPage />} />
             <Route path="transactions" element={<AdminTransactionsPage />} />
+            <Route path="messages" element={<AdminMessagesPage />} />
             <Route path="settings" element={<AdminSettingsPage />} />
           </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
