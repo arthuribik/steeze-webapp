@@ -23,11 +23,13 @@ const AgentLogin = () => {
     <div className="min-h-screen bg-gradient-surface flex items-center justify-center p-4">
       <Card className="w-full max-w-md shadow-elegant">
         <CardHeader className="text-center space-y-4">
-          <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mx-auto">
-            <UserCheck className="h-8 w-8 text-primary-foreground" />
-          </div>
+          <img 
+            src="/lovable-uploads/d30af5df-127e-4ffa-ab39-31b72d0a8e81.png" 
+            alt="Steez Logo" 
+            className="h-16 mx-auto"
+          />
           <div>
-            <CardTitle className="text-2xl font-bold">Agent Login</CardTitle>
+            <CardTitle className="text-2xl font-bold">Steez Agent Login</CardTitle>
             <CardDescription>
               Access your agent dashboard
             </CardDescription>

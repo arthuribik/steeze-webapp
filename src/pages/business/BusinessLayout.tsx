@@ -49,11 +49,13 @@ const BusinessLayout = () => {
         <Sidebar className="border-r border-border bg-primary text-primary-foreground">
           <SidebarHeader className="p-4 border-b border-primary-foreground/20 bg-primary">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-primary-foreground/20 rounded-lg flex items-center justify-center">
-                <Store className="h-5 w-5 text-primary-foreground" />
-              </div>
+              <img 
+                src="/lovable-uploads/d5c38d40-f02e-4369-bf9b-924659731e92.png" 
+                alt="Steez Logo" 
+                className="w-8 h-8"
+              />
               <div>
-                <h2 className="text-lg font-bold text-primary-foreground">Business Portal</h2>
+                <h2 className="text-lg font-bold text-primary-foreground">Steez Business</h2>
                 <p className="text-xs text-primary-foreground/70">Manage Your Business</p>
               </div>
             </div>

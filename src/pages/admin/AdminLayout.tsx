@@ -51,11 +51,13 @@ const AdminLayout = () => {
         <Sidebar className="border-r border-border bg-slate-900 text-slate-100">
           <SidebarHeader className="p-4 border-b border-slate-700 bg-slate-900">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
-                <Settings className="h-5 w-5 text-primary-foreground" />
-              </div>
+              <img 
+                src="/lovable-uploads/d5c38d40-f02e-4369-bf9b-924659731e92.png" 
+                alt="Steez Logo" 
+                className="w-8 h-8"
+              />
               <div>
-                <h2 className="text-lg font-bold text-slate-100">Admin Panel</h2>
+                <h2 className="text-lg font-bold text-slate-100">Steez Admin</h2>
                 <p className="text-xs text-slate-400">Platform Management</p>
               </div>
             </div>
