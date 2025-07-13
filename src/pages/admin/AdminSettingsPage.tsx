@@ -2,6 +2,16 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { toast } from "@/hooks/use-toast";
 import { 
   Edit,
   Eye,
@@ -9,230 +19,594 @@ import {
   Tag,
   FileText,
   Bell,
-  Settings
+  Settings,
+  DollarSign,
+  CreditCard,
+  Percent
 } from "lucide-react";
 
+// Form schemas
+const financeSchema = z.object({
+  gasCommission: z.number().min(0).max(100),
+  parcelCommission: z.number().min(0).max(100),
+  payoutThreshold: z.number().min(0),
+  taxRate: z.number().min(0).max(100),
+  processingFee: z.number().min(0),
+});
+
+const promotionSchema = z.object({
+  name: z.string().min(1, "Name is required"),
+  type: z.enum(["percentage", "fixed"]),
+  value: z.number().min(0),
+  code: z.string().min(3, "Code must be at least 3 characters"),
+  expiryDate: z.string(),
+  maxUses: z.number().min(1),
+  minOrderValue: z.number().min(0),
+});
+
+const notificationSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  message: z.string().min(1, "Message is required"),
+  recipient: z.enum(["all", "users", "vendors", "riders"]),
+  priority: z.enum(["low", "medium", "high"]),
+  scheduleDate: z.string().optional(),
+});
+
 const AdminSettingsPage = () => {
+  const financeForm = useForm<z.infer<typeof financeSchema>>({
+    resolver: zodResolver(financeSchema),
+    defaultValues: {
+      gasCommission: 10,
+      parcelCommission: 8,
+      payoutThreshold: 5000,
+      taxRate: 7.5,
+      processingFee: 50,
+    },
+  });
+
+  const promotionForm = useForm<z.infer<typeof promotionSchema>>({
+    resolver: zodResolver(promotionSchema),
+    defaultValues: {
+      name: "",
+      type: "percentage",
+      value: 0,
+      code: "",
+      expiryDate: "",
+      maxUses: 100,
+      minOrderValue: 0,
+    },
+  });
+
+  const notificationForm = useForm<z.infer<typeof notificationSchema>>({
+    resolver: zodResolver(notificationSchema),
+    defaultValues: {
+      title: "",
+      message: "",
+      recipient: "all",
+      priority: "medium",
+    },
+  });
+
+  const onFinanceSubmit = (values: z.infer<typeof financeSchema>) => {
+    toast({
+      title: "Finance Settings Updated",
+      description: "Platform finance configuration has been saved successfully.",
+    });
+    console.log(values);
+  };
+
+  const onPromotionSubmit = (values: z.infer<typeof promotionSchema>) => {
+    toast({
+      title: "Promotion Created",
+      description: `Promotion "${values.name}" has been created successfully.`,
+    });
+    console.log(values);
+    promotionForm.reset();
+  };
+
+  const onNotificationSubmit = (values: z.infer<typeof notificationSchema>) => {
+    toast({
+      title: "Notification Sent",
+      description: `Notification "${values.title}" has been sent to ${values.recipient}.`,
+    });
+    console.log(values);
+    notificationForm.reset();
+  };
+
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-bold text-foreground">Platform Settings</h2>
       
-      <Tabs defaultValue="vendors" className="w-full">
+      <Tabs defaultValue="finance" className="w-full">
         <TabsList className="grid w-full grid-cols-5">
-          <TabsTrigger value="vendors" className="flex items-center gap-2">
-            <Users className="h-4 w-4" />
-            Vendors
+          <TabsTrigger value="finance" className="flex items-center gap-2">
+            <DollarSign className="h-4 w-4" />
+            Finance
           </TabsTrigger>
           <TabsTrigger value="promotions" className="flex items-center gap-2">
             <Tag className="h-4 w-4" />
             Promotions
           </TabsTrigger>
-          <TabsTrigger value="content" className="flex items-center gap-2">
-            <FileText className="h-4 w-4" />
-            Content
+          <TabsTrigger value="vendors" className="flex items-center gap-2">
+            <Users className="h-4 w-4" />
+            Vendors
           </TabsTrigger>
           <TabsTrigger value="notifications" className="flex items-center gap-2">
             <Bell className="h-4 w-4" />
             Notifications
           </TabsTrigger>
-          <TabsTrigger value="platform" className="flex items-center gap-2">
-            <Settings className="h-4 w-4" />
-            Platform
+          <TabsTrigger value="content" className="flex items-center gap-2">
+            <FileText className="h-4 w-4" />
+            Content
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="vendors" className="space-y-6 mt-6">
-          {/* Vendor Management */}
-      <Card className="shadow-card">
-        <CardHeader>
-          <CardTitle>Vendor Management</CardTitle>
-          <CardDescription>Approve/reject vendor registrations and monitor performance</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h4 className="font-medium text-foreground">Pending Vendor Applications</h4>
-              <p className="text-sm text-muted-foreground">3 applications awaiting review</p>
-            </div>
-            <Button variant="outline">Review Applications</Button>
-          </div>
-          <div className="flex items-center justify-between">
-            <div>
-              <h4 className="font-medium text-foreground">Vendor Performance Monitoring</h4>
-              <p className="text-sm text-muted-foreground">Track vendor metrics and ratings</p>
-            </div>
-            <Button variant="outline">View Performance</Button>
-          </div>
-        </CardContent>
-      </Card>
-
+        <TabsContent value="finance" className="space-y-6 mt-6">
+          <Card className="shadow-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <CreditCard className="h-5 w-5" />
+                Finance & Commission Settings
+              </CardTitle>
+              <CardDescription>Configure platform fees, commissions, and payout settings</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Form {...financeForm}>
+                <form onSubmit={financeForm.handleSubmit(onFinanceSubmit)} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <FormField
+                      control={financeForm.control}
+                      name="gasCommission"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Gas Delivery Commission (%)</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              {...field} 
+                              onChange={(e) => field.onChange(parseFloat(e.target.value))}
+                            />
+                          </FormControl>
+                          <FormDescription>Commission rate for gas delivery orders</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={financeForm.control}
+                      name="parcelCommission"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Parcel Delivery Commission (%)</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              {...field} 
+                              onChange={(e) => field.onChange(parseFloat(e.target.value))}
+                            />
+                          </FormControl>
+                          <FormDescription>Commission rate for parcel delivery orders</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={financeForm.control}
+                      name="payoutThreshold"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Minimum Payout Threshold (₦)</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              {...field} 
+                              onChange={(e) => field.onChange(parseFloat(e.target.value))}
+                            />
+                          </FormControl>
+                          <FormDescription>Minimum amount before payout to vendors</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={financeForm.control}
+                      name="taxRate"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Tax Rate (%)</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              {...field} 
+                              onChange={(e) => field.onChange(parseFloat(e.target.value))}
+                            />
+                          </FormControl>
+                          <FormDescription>VAT or applicable tax rate</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={financeForm.control}
+                      name="processingFee"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Processing Fee (₦)</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              {...field} 
+                              onChange={(e) => field.onChange(parseFloat(e.target.value))}
+                            />
+                          </FormControl>
+                          <FormDescription>Fixed processing fee per transaction</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                  <Button type="submit" className="bg-gradient-primary hover:opacity-90">
+                    Save Finance Settings
+                  </Button>
+                </form>
+              </Form>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         <TabsContent value="promotions" className="space-y-6 mt-6">
-          {/* Promotions & Offers */}
-      <Card className="shadow-card">
-        <CardHeader>
-          <CardTitle>Promotions & Offers</CardTitle>
-          <CardDescription>Manage platform-wide discounts and referral programs</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h4 className="font-medium text-foreground">Platform Discounts</h4>
-              <p className="text-sm text-muted-foreground">Create and manage discount campaigns</p>
-            </div>
-            <Button className="bg-gradient-primary hover:opacity-90">Create Discount</Button>
-          </div>
-          <div className="flex items-center justify-between">
-            <div>
-              <h4 className="font-medium text-foreground">Referral Program</h4>
-              <p className="text-sm text-muted-foreground">Configure referral rewards and bonuses</p>
-            </div>
-            <Button variant="outline">Configure</Button>
-          </div>
-          
-          {/* Active Promotions */}
-          <div className="space-y-3 pt-4 border-t border-border">
-            <h5 className="font-medium text-foreground">Active Promotions</h5>
-            {[
-              { name: "New User Discount", type: "20% off first order", status: "active", expires: "7 days" },
-              { name: "Gas Delivery Special", type: "₦500 off gas orders", status: "active", expires: "3 days" },
-            ].map((promo, index) => (
-              <div key={index} className="flex items-center justify-between p-3 bg-muted/20 rounded-lg">
-                <div>
-                  <p className="font-medium text-foreground">{promo.name}</p>
-                  <p className="text-sm text-muted-foreground">{promo.type}</p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Badge variant="success">{promo.status}</Badge>
-                  <span className="text-sm text-muted-foreground">Expires in {promo.expires}</span>
-                  <Button variant="ghost" size="sm">
-                    <Edit className="h-4 w-4" />
+          <Card className="shadow-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Percent className="h-5 w-5" />
+                Create New Promotion
+              </CardTitle>
+              <CardDescription>Set up discount codes and promotional offers</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Form {...promotionForm}>
+                <form onSubmit={promotionForm.handleSubmit(onPromotionSubmit)} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <FormField
+                      control={promotionForm.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Promotion Name</FormLabel>
+                          <FormControl>
+                            <Input placeholder="e.g., New User Discount" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={promotionForm.control}
+                      name="code"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Promo Code</FormLabel>
+                          <FormControl>
+                            <Input placeholder="e.g., NEWUSER20" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={promotionForm.control}
+                      name="type"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Discount Type</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select discount type" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="percentage">Percentage</SelectItem>
+                              <SelectItem value="fixed">Fixed Amount</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={promotionForm.control}
+                      name="value"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Discount Value</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              placeholder="e.g., 20 or 500" 
+                              {...field} 
+                              onChange={(e) => field.onChange(parseFloat(e.target.value))}
+                            />
+                          </FormControl>
+                          <FormDescription>
+                            {promotionForm.watch("type") === "percentage" ? "Percentage discount" : "Fixed amount in ₦"}
+                          </FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={promotionForm.control}
+                      name="expiryDate"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Expiry Date</FormLabel>
+                          <FormControl>
+                            <Input type="date" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={promotionForm.control}
+                      name="maxUses"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Maximum Uses</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              {...field} 
+                              onChange={(e) => field.onChange(parseInt(e.target.value))}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={promotionForm.control}
+                      name="minOrderValue"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Minimum Order Value (₦)</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              placeholder="0 for no minimum" 
+                              {...field} 
+                              onChange={(e) => field.onChange(parseFloat(e.target.value))}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                  <Button type="submit" className="bg-gradient-primary hover:opacity-90">
+                    Create Promotion
                   </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-
+                </form>
+              </Form>
+            </CardContent>
+          </Card>
         </TabsContent>
 
-        <TabsContent value="content" className="space-y-6 mt-6">
-          {/* Content Management */}
-      <Card className="shadow-card">
-        <CardHeader>
-          <CardTitle>Content Management</CardTitle>
-          <CardDescription>Edit Terms, FAQs, and Support articles</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid md:grid-cols-3 gap-4">
-            <div className="p-4 border border-border rounded-lg">
-              <h4 className="font-medium text-foreground mb-2">Terms & Conditions</h4>
-              <p className="text-sm text-muted-foreground mb-3">Last updated: 2 weeks ago</p>
-              <Button variant="outline" size="sm" className="w-full">Edit Terms</Button>
-            </div>
-            <div className="p-4 border border-border rounded-lg">
-              <h4 className="font-medium text-foreground mb-2">Privacy Policy</h4>
-              <p className="text-sm text-muted-foreground mb-3">Last updated: 1 month ago</p>
-              <Button variant="outline" size="sm" className="w-full">Edit Policy</Button>
-            </div>
-            <div className="p-4 border border-border rounded-lg">
-              <h4 className="font-medium text-foreground mb-2">FAQ Section</h4>
-              <p className="text-sm text-muted-foreground mb-3">45 articles published</p>
-              <Button variant="outline" size="sm" className="w-full">Manage FAQs</Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
+        <TabsContent value="vendors" className="space-y-6 mt-6">
+          <Card className="shadow-card">
+            <CardHeader>
+              <CardTitle>Vendor Management</CardTitle>
+              <CardDescription>Review and manage vendor applications and settings</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Auto-approve verified vendors</h4>
+                    <p className="text-sm text-muted-foreground">Automatically approve vendors with verified business documents</p>
+                  </div>
+                  <Switch />
+                </div>
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Require business license</h4>
+                    <p className="text-sm text-muted-foreground">Mandate business license upload for vendor registration</p>
+                  </div>
+                  <Switch defaultChecked />
+                </div>
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Weekly performance reports</h4>
+                    <p className="text-sm text-muted-foreground">Send automated performance reports to vendors</p>
+                  </div>
+                  <Switch defaultChecked />
+                </div>
+              </div>
+              <div className="grid gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="vendor-rating">Minimum vendor rating threshold</Label>
+                  <Select defaultValue="4.0">
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="3.0">3.0 stars</SelectItem>
+                      <SelectItem value="3.5">3.5 stars</SelectItem>
+                      <SelectItem value="4.0">4.0 stars</SelectItem>
+                      <SelectItem value="4.5">4.5 stars</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button variant="outline" className="w-fit">
+                  Save Vendor Settings
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         <TabsContent value="notifications" className="space-y-6 mt-6">
-          {/* Notifications */}
-      <Card className="shadow-card">
-        <CardHeader>
-          <CardTitle>Push Notifications Manager</CardTitle>
-          <CardDescription>Send platform-wide notifications to users, vendors, and riders</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h4 className="font-medium text-foreground">Send Notification</h4>
-              <p className="text-sm text-muted-foreground">Broadcast messages to all users or specific groups</p>
-            </div>
-            <Button className="bg-gradient-primary hover:opacity-90">Create Notification</Button>
-          </div>
-          
-          {/* Recent Notifications */}
-          <div className="space-y-3 pt-4 border-t border-border">
-            <h5 className="font-medium text-foreground">Recent Notifications</h5>
-            {[
-              { title: "System Maintenance", message: "Platform will be down for 30 minutes", sent: "2 hours ago", recipients: "All Users" },
-              { title: "New Feature Launch", message: "Introducing real-time order tracking", sent: "1 day ago", recipients: "All Users" },
-              { title: "Vendor Alert", message: "Update your payout information", sent: "3 days ago", recipients: "Vendors" },
-            ].map((notification, index) => (
-              <div key={index} className="p-3 bg-muted/20 rounded-lg">
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <p className="font-medium text-foreground">{notification.title}</p>
-                    <p className="text-sm text-muted-foreground">{notification.message}</p>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Sent to {notification.recipients} • {notification.sent}
-                    </p>
+          <Card className="shadow-card">
+            <CardHeader>
+              <CardTitle>Send Platform Notification</CardTitle>
+              <CardDescription>Broadcast messages to users, vendors, or riders</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Form {...notificationForm}>
+                <form onSubmit={notificationForm.handleSubmit(onNotificationSubmit)} className="space-y-6">
+                  <FormField
+                    control={notificationForm.control}
+                    name="title"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Notification Title</FormLabel>
+                        <FormControl>
+                          <Input placeholder="e.g., System Maintenance" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={notificationForm.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Message</FormLabel>
+                        <FormControl>
+                          <Textarea 
+                            placeholder="Enter your notification message..."
+                            rows={4}
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <FormField
+                      control={notificationForm.control}
+                      name="recipient"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Recipients</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="all">All Users</SelectItem>
+                              <SelectItem value="users">Customers Only</SelectItem>
+                              <SelectItem value="vendors">Vendors Only</SelectItem>
+                              <SelectItem value="riders">Riders Only</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={notificationForm.control}
+                      name="priority"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Priority</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="low">Low</SelectItem>
+                              <SelectItem value="medium">Medium</SelectItem>
+                              <SelectItem value="high">High</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={notificationForm.control}
+                      name="scheduleDate"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Schedule Date (Optional)</FormLabel>
+                          <FormControl>
+                            <Input type="datetime-local" {...field} />
+                          </FormControl>
+                          <FormDescription>Leave empty to send immediately</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
                   </div>
-                  <Button variant="ghost" size="sm">
-                    <Eye className="h-4 w-4" />
+                  <Button type="submit" className="bg-gradient-primary hover:opacity-90">
+                    Send Notification
+                  </Button>
+                </form>
+              </Form>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="content" className="space-y-6 mt-6">
+          <Card className="shadow-card">
+            <CardHeader>
+              <CardTitle>Content Management</CardTitle>
+              <CardDescription>Manage platform content and legal documents</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="space-y-4">
+                <div className="p-4 border border-border rounded-lg">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="font-medium text-foreground">Terms & Conditions</h4>
+                    <Badge variant="outline">Last updated: 2 weeks ago</Badge>
+                  </div>
+                  <Textarea 
+                    rows={4}
+                    placeholder="Enter terms and conditions content..."
+                    defaultValue="By using our platform, you agree to comply with our terms of service..."
+                  />
+                  <Button variant="outline" size="sm" className="mt-3">
+                    Update Terms
+                  </Button>
+                </div>
+                <div className="p-4 border border-border rounded-lg">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="font-medium text-foreground">Privacy Policy</h4>
+                    <Badge variant="outline">Last updated: 1 month ago</Badge>
+                  </div>
+                  <Textarea 
+                    rows={4}
+                    placeholder="Enter privacy policy content..."
+                    defaultValue="We collect and process your personal data to provide our services..."
+                  />
+                  <Button variant="outline" size="sm" className="mt-3">
+                    Update Policy
+                  </Button>
+                </div>
+                <div className="p-4 border border-border rounded-lg">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="font-medium text-foreground">Support FAQ</h4>
+                    <Badge variant="outline">45 articles published</Badge>
+                  </div>
+                  <div className="space-y-2">
+                    <Input placeholder="Add new FAQ question..." />
+                    <Textarea rows={3} placeholder="Add answer..." />
+                  </div>
+                  <Button variant="outline" size="sm" className="mt-3">
+                    Add FAQ
                   </Button>
                 </div>
               </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-
-        </TabsContent>
-
-        <TabsContent value="platform" className="space-y-6 mt-6">
-          {/* Platform Configuration */}
-      <Card className="shadow-card">
-        <CardHeader>
-          <CardTitle>Platform Configuration</CardTitle>
-          <CardDescription>General platform settings and configurations</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <h4 className="font-medium text-foreground mb-3">Commission Settings</h4>
-              <div className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Gas Delivery Commission</span>
-                  <span className="font-medium text-foreground">10%</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Parcel Delivery Commission</span>
-                  <span className="font-medium text-foreground">8%</span>
-                </div>
-                <Button variant="outline" size="sm" className="w-full mt-2">Update Rates</Button>
-              </div>
-            </div>
-            <div>
-              <h4 className="font-medium text-foreground mb-3">Delivery Settings</h4>
-              <div className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Max Delivery Distance</span>
-                  <span className="font-medium text-foreground">25 km</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Average Delivery Time</span>
-                  <span className="font-medium text-foreground">45 mins</span>
-                </div>
-                <Button variant="outline" size="sm" className="w-full mt-2">Update Settings</Button>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+            </CardContent>
+          </Card>
         </TabsContent>
       </Tabs>
     </div>
