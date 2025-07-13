@@ -449,108 +449,114 @@ const AdminSettingsPage = () => {
         <TabsContent value="notifications" className="space-y-6 mt-6">
           <Card className="shadow-card">
             <CardHeader>
-              <CardTitle>Send Platform Notification</CardTitle>
-              <CardDescription>Broadcast messages to users, vendors, or riders</CardDescription>
+              <CardTitle className="flex items-center gap-2">
+                <Bell className="h-5 w-5" />
+                Notification Settings
+              </CardTitle>
+              <CardDescription>Configure platform notification preferences and settings</CardDescription>
             </CardHeader>
-            <CardContent>
-              <Form {...notificationForm}>
-                <form onSubmit={notificationForm.handleSubmit(onNotificationSubmit)} className="space-y-6">
-                  <FormField
-                    control={notificationForm.control}
-                    name="title"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Notification Title</FormLabel>
-                        <FormControl>
-                          <Input placeholder="e.g., System Maintenance" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={notificationForm.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Message</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Enter your notification message..."
-                            rows={4}
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <FormField
-                      control={notificationForm.control}
-                      name="recipient"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Recipients</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <SelectItem value="all">All Users</SelectItem>
-                              <SelectItem value="users">Customers Only</SelectItem>
-                              <SelectItem value="vendors">Vendors Only</SelectItem>
-                              <SelectItem value="riders">Riders Only</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={notificationForm.control}
-                      name="priority"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Priority</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <SelectItem value="low">Low</SelectItem>
-                              <SelectItem value="medium">Medium</SelectItem>
-                              <SelectItem value="high">High</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={notificationForm.control}
-                      name="scheduleDate"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Schedule Date (Optional)</FormLabel>
-                          <FormControl>
-                            <Input type="datetime-local" {...field} />
-                          </FormControl>
-                          <FormDescription>Leave empty to send immediately</FormDescription>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+            <CardContent className="space-y-6">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Push Notifications</h4>
+                    <p className="text-sm text-muted-foreground">Enable push notifications for mobile apps</p>
                   </div>
-                  <Button type="submit" className="bg-gradient-primary hover:opacity-90">
-                    Send Notification
-                  </Button>
-                </form>
-              </Form>
+                  <Switch defaultChecked />
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Email Notifications</h4>
+                    <p className="text-sm text-muted-foreground">Send notifications via email</p>
+                  </div>
+                  <Switch defaultChecked />
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">SMS Notifications</h4>
+                    <p className="text-sm text-muted-foreground">Send SMS notifications for critical updates</p>
+                  </div>
+                  <Switch />
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Order Status Updates</h4>
+                    <p className="text-sm text-muted-foreground">Notify users about order status changes</p>
+                  </div>
+                  <Switch defaultChecked />
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Payment Confirmations</h4>
+                    <p className="text-sm text-muted-foreground">Send payment confirmation messages</p>
+                  </div>
+                  <Switch defaultChecked />
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Promotional Notifications</h4>
+                    <p className="text-sm text-muted-foreground">Send promotional offers and discounts</p>
+                  </div>
+                  <Switch />
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">System Maintenance Alerts</h4>
+                    <p className="text-sm text-muted-foreground">Notify users about planned maintenance</p>
+                  </div>
+                  <Switch defaultChecked />
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Vendor Notifications</h4>
+                    <p className="text-sm text-muted-foreground">Send notifications to vendors about orders and updates</p>
+                  </div>
+                  <Switch defaultChecked />
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Rider Dispatch Alerts</h4>
+                    <p className="text-sm text-muted-foreground">Alert riders about new delivery assignments</p>
+                  </div>
+                  <Switch defaultChecked />
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Weekly Activity Reports</h4>
+                    <p className="text-sm text-muted-foreground">Send weekly summary reports to users</p>
+                  </div>
+                  <Switch />
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Security Alerts</h4>
+                    <p className="text-sm text-muted-foreground">Notify about suspicious activity or security issues</p>
+                  </div>
+                  <Switch defaultChecked />
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+                  <div>
+                    <h4 className="font-medium text-foreground">Birthday & Anniversary Greetings</h4>
+                    <p className="text-sm text-muted-foreground">Send personalized greetings to users</p>
+                  </div>
+                  <Switch />
+                </div>
+              </div>
+              
+              <Button className="bg-gradient-primary hover:opacity-90">
+                Save Notification Settings
+              </Button>
             </CardContent>
           </Card>
         </TabsContent>
