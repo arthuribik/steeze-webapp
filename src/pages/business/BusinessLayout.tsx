@@ -50,7 +50,7 @@ const BusinessLayout = () => {
           <SidebarHeader className="p-4 border-b border-primary-foreground/20 bg-primary">
             <div className="flex items-center gap-3">
               <img 
-                src="/lovable-uploads/d5c38d40-f02e-4369-bf9b-924659731e92.png" 
+                src="/steeze-uploads/d5c38d40-f02e-4369-bf9b-924659731e92.png" 
                 alt="Steez Logo" 
                 className="w-8 h-8"
               />

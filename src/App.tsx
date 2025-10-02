@@ -13,6 +13,8 @@ import AdminAgentsPage from "./pages/admin/AdminAgentsPage";
 import AdminTransactionsPage from "./pages/admin/AdminTransactionsPage";
 import AdminSettingsPage from "./pages/admin/AdminSettingsPage";
 import AdminMessagesPage from "./pages/admin/AdminMessagesPage";
+import AdminInventoryPage from "./pages/admin/AdminInventoryPage";
+import AdminUserDetailsPage from "./pages/admin/AdminUserDetailsPage";
 import BusinessDashboardPage from "./pages/business/BusinessDashboardPage";
 import BusinessOrdersPage from "./pages/business/BusinessOrdersPage";
 import BusinessInventoryPage from "./pages/business/BusinessInventoryPage";
@@ -56,8 +58,10 @@ const App = () => (
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<AdminDashboardPage />} />
             <Route path="users" element={<AdminUsersPage />} />
+            <Route path="users/:id" element={<AdminUserDetailsPage />} />
             <Route path="riders" element={<AdminRidersPage />} />
             <Route path="agents" element={<AdminAgentsPage />} />
+            <Route path="inventory" element={<AdminInventoryPage />} />
             <Route path="transactions" element={<AdminTransactionsPage />} />
             <Route path="messages" element={<AdminMessagesPage />} />
             <Route path="settings" element={<AdminSettingsPage />} />

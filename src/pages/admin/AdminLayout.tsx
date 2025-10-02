@@ -30,7 +30,8 @@ import {
   CreditCard,
   LogOut,
   Bell,
-  User
+  User,
+  Package
 } from "lucide-react";
 
 const AdminLayout = () => {
@@ -41,6 +42,7 @@ const AdminLayout = () => {
     { id: "users", label: "User mgt", icon: Users, path: "/admin/users" },
     { id: "riders", label: "Riders", icon: Truck, path: "/admin/riders" },
     { id: "agents", label: "Agents", icon: User, path: "/admin/agents" },
+    { id: "inventory", label: "Inventory", icon: Package, path: "/admin/inventory" },
     { id: "transactions", label: "Transactions", icon: CreditCard, path: "/admin/transactions" },
     { id: "settings", label: "Settings", icon: Settings, path: "/admin/settings" },
   ];
@@ -52,7 +54,7 @@ const AdminLayout = () => {
           <SidebarHeader className="p-4 border-b border-slate-700 bg-slate-900">
             <div className="flex items-center gap-3">
               <img 
-                src="/lovable-uploads/d5c38d40-f02e-4369-bf9b-924659731e92.png" 
+                src="/steeze-uploads/d5c38d40-f02e-4369-bf9b-924659731e92.png" 
                 alt="Steez Logo" 
                 className="w-8 h-8"
               />

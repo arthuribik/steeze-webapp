@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ import {
 
 const AdminUsersPage = () => {
   const [visibleData, setVisibleData] = useState<Record<string, boolean>>({});
+  const navigate = useNavigate();
   
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -148,7 +150,12 @@ const AdminUsersPage = () => {
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <h4 className="font-medium text-foreground">{user.name}</h4>
+                      <h4 
+                        className="font-medium text-foreground cursor-pointer hover:text-primary transition-colors"
+                        onClick={() => navigate(`/admin/users/${user.id}`)}
+                      >
+                        {user.name}
+                      </h4>
                       <p className="text-sm text-muted-foreground">
                         {visibleData[user.id] ? user.email : redactEmail(user.email)}
                       </p>
@@ -204,7 +211,12 @@ const AdminUsersPage = () => {
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <h4 className="font-medium text-foreground">{user.name}</h4>
+                      <h4 
+                        className="font-medium text-foreground cursor-pointer hover:text-primary transition-colors"
+                        onClick={() => navigate(`/admin/users/${user.id}`)}
+                      >
+                        {user.name}
+                      </h4>
                       <p className="text-sm text-muted-foreground">
                         {visibleData[user.id] ? user.email : redactEmail(user.email)}
                       </p>
@@ -260,7 +272,12 @@ const AdminUsersPage = () => {
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <h4 className="font-medium text-foreground">{user.name}</h4>
+                      <h4 
+                        className="font-medium text-foreground cursor-pointer hover:text-primary transition-colors"
+                        onClick={() => navigate(`/admin/users/${user.id}`)}
+                      >
+                        {user.name}
+                      </h4>
                       <p className="text-sm text-muted-foreground">
                         {visibleData[user.id] ? user.email : redactEmail(user.email)}
                       </p>

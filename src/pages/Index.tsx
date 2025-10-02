@@ -13,7 +13,7 @@ const Index = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img 
-                src="/lovable-uploads/d30af5df-127e-4ffa-ab39-31b72d0a8e81.png" 
+                src="/steeze-uploads/d30af5df-127e-4ffa-ab39-31b72d0a8e81.png" 
                 alt="Steez Logo" 
                 className="h-8"
               />
@@ -56,7 +56,7 @@ const Index = () => {
             <div className="flex justify-center mb-8">
               <div className="flex items-center gap-4 bg-card/10 backdrop-blur-sm rounded-2xl px-8 py-4 border border-primary-foreground/20">
                 <img 
-                  src="/lovable-uploads/d30af5df-127e-4ffa-ab39-31b72d0a8e81.png" 
+                  src="/steeze-uploads/d30af5df-127e-4ffa-ab39-31b72d0a8e81.png" 
                   alt="Steez Logo" 
                   className="h-12"
                 />
@@ -442,7 +442,7 @@ const Index = () => {
             <div className="flex justify-center mb-8">
               <div className="flex items-center gap-4 bg-card/10 backdrop-blur-sm rounded-2xl px-8 py-4 border border-primary-foreground/20">
                 <img 
-                  src="/lovable-uploads/d30af5df-127e-4ffa-ab39-31b72d0a8e81.png" 
+                  src="/steeze-uploads/d30af5df-127e-4ffa-ab39-31b72d0a8e81.png" 
                   alt="Steez Logo" 
                   className="h-8"
                 />

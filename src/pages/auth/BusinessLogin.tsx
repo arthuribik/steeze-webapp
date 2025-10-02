@@ -24,7 +24,7 @@ const BusinessLogin = () => {
       <Card className="w-full max-w-md shadow-elegant">
         <CardHeader className="text-center space-y-4">
           <img 
-            src="/lovable-uploads/d30af5df-127e-4ffa-ab39-31b72d0a8e81.png" 
+            src="/steeze-uploads/d30af5df-127e-4ffa-ab39-31b72d0a8e81.png" 
             alt="Steez Logo" 
             className="h-16 mx-auto"
           />
